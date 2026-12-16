@@ -392,6 +392,7 @@ export default class CheapRuler {
             start = stop;
             stop = tmp;
         }
+        if (stop <= 0) return line.slice(0, 1);
         if (start < 0) start = 0;
 
         let p0 = line[0];
