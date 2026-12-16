@@ -212,6 +212,12 @@ test('lineSliceAlong with negative start', () => {
     assert.deepEqual(slice[0], line[0], 'starts at the beginning of the line');
 });
 
+test('lineSliceAlong with both distances before the line', () => {
+    const line = [[30, 50], [31, 50]];
+    assert.deepEqual(ruler.lineSliceAlong(-2, -1, line), [line[0]]);
+    assert.deepEqual(ruler.lineSliceAlong(-1, -2, line), [line[0]]);
+});
+
 test('lineSliceAlong with stop 0 and duplicate first point', () => {
     const slice = ruler.lineSliceAlong(0, 0, [[30, 50], [30, 50], [30.1, 50.1]]);
     assert.deepEqual(slice, [[30, 50]]);
