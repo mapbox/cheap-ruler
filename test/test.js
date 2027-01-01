@@ -260,6 +260,12 @@ test('insideBBox', () => {
     assert.ok(!ruler.insideBBox([45, 45], bbox), 'insideBBox outside');
 });
 
+test('insideBBox includes the eastern edge of a fractional box', () => {
+    const bbox = [26, 44, 26.1, 45];
+    assert.ok(ruler.insideBBox([26.1, 44.5], bbox));
+    assert.ok(!ruler.insideBBox([26.100001, 44.5], bbox));
+});
+
 test('insideBBox over dateline', () => {
     assert.ok(ruler.insideBBox([180, 32.8], [179.9, 32.7, -179.9, 32.9]));
     assert.ok(ruler.insideBBox([-180, 32.8], [179.9, 32.7, -179.9, 32.9]));
