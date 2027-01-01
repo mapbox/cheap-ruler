@@ -480,7 +480,8 @@ export default class CheapRuler {
      */
     insideBBox(p, bbox) {
         // longitude offsets from the west edge in [0..360) range, so that boxes crossing the dateline work
-        const dx = ((p[0] - bbox[0]) % 360 + 360) % 360;
+        let dx = (p[0] - bbox[0]) % 360;
+        if (dx < 0) dx += 360;
         let width = bbox[2] - bbox[0];
         if (width < 0) width += 360;
         return dx <= width &&
